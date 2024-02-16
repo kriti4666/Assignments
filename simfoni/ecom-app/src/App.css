@@ -1,0 +1,10 @@
+#span{
+    width: max-content;
+    padding: 10px;
+    border: 1px solid gray;
+    border-radius: 5px;
+}
+
+body {
+    background-color: "gray";
+}
