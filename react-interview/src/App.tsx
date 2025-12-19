@@ -7,7 +7,8 @@ import Episodes from "./pages/Episodes";
 import SingleCharacter from "./components/SingleCharacter";
 import SingleEpisode from "./components/SingleEpisode";
 import SingleLocation from "./components/SingleLocation";
-import Home from "./pages/Home.js";
+import Home from "./pages/Home";
+
 
 const App: React.FC = () => {
   return (

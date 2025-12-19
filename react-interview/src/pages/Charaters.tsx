@@ -1,5 +1,5 @@
-import React, { useEffect, useState, ChangeEvent } from "react";
-import { getCharacters, Character, ApiResponse } from "../API/api";
+import React, { useEffect, useState, type ChangeEvent,  } from "react";
+import { getCharacters, type ApiResponse, type Character } from "../API/api";
 import CharacterCard from "../components/CharacterCard";
 import Pagination from "../components/Pagination";
 
@@ -11,11 +11,10 @@ const Charaters: React.FC = () => {
   const [status, setStatus] = useState<string>("");
   const [species, setSpecies] = useState<string>("");
 
-  useEffect(() => {
-    getCharaterData();
-  }, [page, search, status, species]);
 
-  const getCharaterData = async (): Promise<void> => {
+
+useEffect(() => {
+  const getCharaterData = async () => {
     try {
       const data: ApiResponse<Character> = await getCharacters(
         page,
@@ -30,6 +29,10 @@ const Charaters: React.FC = () => {
       setCharacters([]);
     }
   };
+
+  getCharaterData();
+}, [page, search, status, species]);
+
 
   return (
     <div style={{ padding: "20px" }}>

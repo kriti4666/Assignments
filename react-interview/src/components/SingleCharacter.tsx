@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { getCharacterByID, Character } from "../API/api";
+import { getCharacterByID, type Character,  } from "../API/api";
 import { useParams, Link } from "react-router-dom";
 
 const SingleCharacter: React.FC = () => {

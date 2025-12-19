@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { getEpisodeByID, Episode } from "../API/api";
+import { getEpisodeByID, type Episode,  } from "../API/api";
 import { useParams, Link } from "react-router-dom";
 
 const SingleEpisode: React.FC = () => {

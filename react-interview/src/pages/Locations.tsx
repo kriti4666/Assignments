@@ -1,5 +1,5 @@
-import React, { useEffect, useState, ChangeEvent } from "react";
-import { getLocations, Location, ApiResponse } from "../API/api";
+import React, { useEffect, useState, type ChangeEvent,  } from "react";
+import { getLocations, type Location,type ApiResponse } from "../API/api";
 import Pagination from "../components/Pagination";
 import { Link } from "react-router-dom";
 
@@ -12,10 +12,7 @@ const Locations: React.FC = () => {
   const [dimension, setDimension] = useState<string>("");
 
   useEffect(() => {
-    getLocationData();
-  }, [page, search, type, dimension]);
-
-  const getLocationData = async (): Promise<void> => {
+    const getLocationData = async (): Promise<void> => {
     try {
       const data: ApiResponse<Location> = await getLocations(
         page,
@@ -30,7 +27,10 @@ const Locations: React.FC = () => {
       setLocations([]);
     }
   };
+    getLocationData();
+  }, [page, search, type, dimension]);
 
+  
   return (
     <div>
       <h3>Locations</h3>

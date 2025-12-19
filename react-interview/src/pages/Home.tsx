@@ -1,4 +1,6 @@
-function Home() {
+import React from 'react';
+
+const Home: React.FC = () => {
   return (
     <div>
       <h1>Welcome to the react code challenge</h1>
@@ -46,7 +48,7 @@ function Home() {
       </p>
 
       <p>
-        <b>Search characters (name contains “rick”):</b>
+        <b>Search characters (name contains "rick"):</b>
         <br />
         const response = await
         fetch("https://rickandmortyapi.com/api/character/?name=rick");
@@ -90,6 +92,7 @@ function Home() {
       </p>
     </div>
   );
-}
+};
 
 export default Home;
+

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { getLocationByID, Location } from "../API/api";
+import { getLocationByID, type Location,  } from "../API/api";
 import { useParams, Link } from "react-router-dom";
 
 const SingleLocation: React.FC = () => {

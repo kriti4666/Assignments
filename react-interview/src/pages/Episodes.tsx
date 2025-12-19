@@ -1,5 +1,5 @@
-import React, { useEffect, useState, ChangeEvent } from "react";
-import { getEpisodes, Episode, ApiResponse } from "../API/api";
+import React, { useEffect, useState,type ChangeEvent } from "react";
+import { getEpisodes, type Episode, type ApiResponse } from "../API/api";
 import Pagination from "../components/Pagination";
 import { Link } from "react-router-dom";
 
@@ -11,23 +11,23 @@ const Episodes: React.FC = () => {
   const [episodeFilter, setEpisodeFilter] = useState<string>("");
 
   useEffect(() => {
+    const getEpisodeData = async (): Promise<void> => {
+      try {
+        const data: ApiResponse<Episode> = await getEpisodes(
+          page,
+          search,
+          episodeFilter
+        );
+        setEpisodes(data.results);
+        setPages(data.info.pages);
+      } catch (error) {
+        console.error(error);
+        setEpisodes([]);
+      }
+    };
     getEpisodeData();
   }, [page, search, episodeFilter]);
 
-  const getEpisodeData = async (): Promise<void> => {
-    try {
-      const data: ApiResponse<Episode> = await getEpisodes(
-        page,
-        search,
-        episodeFilter
-      );
-      setEpisodes(data.results);
-      setPages(data.info.pages);
-    } catch (error) {
-      console.error(error);
-      setEpisodes([]);
-    }
-  };
 
   return (
     <div>

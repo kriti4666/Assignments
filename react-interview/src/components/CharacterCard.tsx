@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from "react-router-dom";
-import { Character } from "../API/api";
+import type { Character } from '../API/api';
 
 interface CharacterCardProps {
   character: Character;
